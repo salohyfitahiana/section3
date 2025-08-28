@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Aide éco Actions</title>
+  <!-- Lien vers Font Awesome pour les icônes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+
+    
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  background: #ffffff;
+
+    }
+
+/* En-tête en haut de l'écran */
+.header {
+  background-color: #01062e;
+  color: white;
+  padding: 15px 20px;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  z-index: 1000;
+    }
+
+.back-button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  transition: transform 0.2s;
+
+}
+.back-button:hover {
+  outline: none;
+  transform: translateX(-3px);
+  color: aqua; 
+}
+
+    /* Carte principale avec bordure verte */
+.card {
+  width: 100%;
+  max-width: 350px;
+  margin: 70px auto 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  min-height: 600px;
+  background-color: #f0f0f0;
+  border-radius: 20px 20px;
+  border: 2px solid #01062e;
+}
+
+/* Titre de la carte */
+.card-title {
+  text-align: center;
+  color: #01062e;
+  font-size: 20px;
+  margin-bottom: 30px;
+  font-weight: normal;
+  font-weight: bold;
+}
+
+/* Élément d'action (icône + texte) */
+.action-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25px;
+  padding: 30px;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+  border-radius: 20px;
+  box-shadow: #1255db;
+}
+
+.action-item:hover {
+  transform: scale(1.02);
+  background-color: #c8e8f0;        
+}
+
+.action-item.completed {
+  opacity: 1.7;
+}
+
+.action-item.completed .action-text {
+  text-decoration: line-through;
+  color: #01062e;
+}
+
+/* Style des icônes */
+.action-icon {
+  width: 50px;
+  height: 50px;
+  background-color: #f0f0f0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+  font-size: 24px;
+  color: #01062e;
+}
+
+/* Texte des actions */
+.action-text {
+  font-size: 16px;
+  font-weight: medium;
+  color: #01062e;
+  flex: 1;
+}
+
+.confirmation-message.show {
+  opacity: 1;
+}
+
+@media (max-width: 320px) {
+/* Adaptation pour les très petits écrans */
+.card {
+  padding: 15px 10px;
+}
+
+.action-icon {
+  width: 35px;
+  height: 35px;
+  font-size: 18px;
+}
+
+.action-text {
+      font-size: 13px;
+  }
+}
+  
+  </style>
+</head>
+<body>
+  <!-- En-tête avec bouton de retour -->
+  <div class="header">
+    <button class="back-button" onclick="goBack()">‹</button>
+  </div>
+
+  <!-- Carte principale -->
+  <div class="card">
+    <h2 class="card-title">Aides / Consignes</h2>
+
+    <!-- Action 1 -->
+    <div class="action-item" onclick="markAsCompleted(this)">
+      <div class="action-icon">
+        <div ></div>
+        <i class="fas fa-question"></i>
+      </div>
+      <div class="action-text">Choisis une action écoresponsable</div>
+    </div>
+
+    <!-- Action 2 -->
+    <div class="action-item" onclick="markAsCompleted(this)">
+      <div class="action-icon">
+        <i class="fas fa-person-running"></i>
+      </div>
+      <div class="action-text">Réalise l'action dans le jeu</div>
+    </div>
+
+    <!-- Action 3 -->
+    <div class="action-item" onclick="markAsCompleted(this)">
+      <div class="action-icon">
+        <i class="fas fa-award"></i>
+      </div>
+      <div class="action-text">Gagne des points de badges</div>
+    </div>
+  </div>
+
+
+  <script >
+    // Fonction pour simuler un retour en arrière
+    function goBack() {
+      window.history.back();
+    }
+  </script>
+ 
+</body>
+</html>

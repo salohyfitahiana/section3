@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Game - Paramètre</title>
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+}
+
+/* Top bar */
+    header {
+        height: 60px;
+        background: #071626;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        padding: 0 12px;
+        flex-shrink: 0;
+    }
+
+
+ .btn-back {
+        border: none;
+        background: transparent;
+        color: #fff0f0;
+        font-size: 24px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        
+    }
+
+    .btn-back:hover {
+        transform: scale(1.02) translateX(-3px);
+        color: aqua;
+    }
+
+.header h1 {
+    margin: 0 auto;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.container {
+    width: 100%;
+    max-width: 350px;
+    margin: 12px auto 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 600px;
+    background-color: #f0f0f0;
+    border-radius: 20px 20px;
+    border: 2px solid #01062e;
+    
+}
+
+.settings-card {
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: #f0f0f0;
+}
+
+.settings-title {
+    background-color: #06bc22;
+    color: white;
+    padding: 12px;
+    text-align: center;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: medium;
+    width: fit-content;
+    margin: 0 auto 20px;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border: 1.5px solid #01062e;
+    border-radius: 10px;
+    box-shadow: inset 0 0 5px rgba(44, 183, 218, 0.1);
+    
+}
+
+.setting-label {
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.slider {
+    width: 60%;
+    accent-color:#01062e; 
+    cursor: pointer;
+}
+.slider:hover {
+    color: #01062e;
+}
+
+
+
+.toggle {
+    width: 50px;
+    height: 25px;
+    background-color: #01062e;
+    border-radius: 25px;
+    position: relative;
+    cursor: pointer;
+}
+
+.toggle.on {
+    background-color: #030a41;
+}
+
+.toggle-handle {
+    width: 21px;
+    height: 21px;
+    background-color: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: left 0.2s;
+}
+
+.toggle.on .toggle-handle {
+    left: 27px;
+}
+
+.language {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border: 1px solid #01062e;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.language-value {
+    background-color: #f0f0f0;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.reset {
+    padding: 15px;
+  
+    border: 1px solid #01062e;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #f9f9f9;
+}
+
+</style>
+</head>
+<body>
+    <header>
+    <button class="btn-back" onclick="history.back()" aria-label="Retour">‹</button>
+  </header>
+
+    <div class="container">
+        <div class="settings-card">
+            <div class="settings-title">Paramètres</div>
+            <div class="setting-item">
+                <span class="setting-label">Son</span>
+                <input type="range" class="slider" min="0" max="100" value="50">
+            </div>
+            <div class="setting-item">
+                <span class="setting-label">Musique</span>
+                <div class="toggle" onclick="toggleMusic(this)">
+                    <div class="toggle-handle"></div>
+                </div>
+            </div>
+            <div class="language">
+                <span class="setting-label">Langue</span>
+                <span class="language-value">Français</span>
+            </div>
+            <div class="reset" onclick="resetSettings()">
+                Réinitialiser
+            </div>
+        </div>
+    </div>
+
+
+    <script >
+    // Fonction pour simuler un retour en arrière
+      document.querySelector('.btn-back').addEventListener('click', function() {
+        history.back();
+    });
+
+
+function toggleMusic(element) {
+    element.classList.toggle('on');
+}
+
+function resetSettings() {
+    alert("Réinitialisation des paramètres !");
+    document.querySelector('.slider').value = 50;
+    const toggle = document.querySelector('.toggle');
+    if (toggle.classList.contains('on')) {
+        toggleMusic(toggle);
+    }
+}
+
+    </script>
+</body>
+</html>

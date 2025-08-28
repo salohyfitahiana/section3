@@ -1,0 +1,265 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Le grimoire des Gestes Écoresponsables</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+* {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        color: #1b1f24;
+        display: flex;
+        flex-direction: column;
+        border: 2px solid #071626;
+        min-height: 100vh;
+    }
+
+    /* Top bar */
+header {
+    background: #01062e;
+    color: #ffffff;
+    width: 100%;
+    padding: 10px 20px;
+    display: flex;
+    height: 60px;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    }
+
+    .btn-back {
+        border: none;
+        background: transparent;
+        color: #fff0f0;
+        font-size: 24px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+       
+    }
+
+    .btn-back:hover {
+        transform: scale(1.02) translateX(-3px);
+        color: aqua;
+    }
+
+    /* Main content */
+    main {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .page-title {
+        text-align: center;
+        color: #2bb24c;
+        font-weight: 600;
+        font-size: 25px;
+        margin-bottom: 20px;
+    }
+
+    .sheet {
+        background: #ffffff;
+        border-radius: 15px;
+        border: 2px solid #071626;
+        padding: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        width: 40%;
+        margin-bottom: 30px;
+    }
+
+    
+
+    .badge {
+        display: block;
+        text-align: center;
+        background: #ffffff;
+        border: 1px solid #071626;
+        border-radius: 11px;
+        padding: 10px;
+        margin-bottom: 20px;
+        font-size: 18px;
+        font-weight: 500;
+        color: #071626;
+        cursor: pointer;
+    }
+
+    .badge:hover {
+        background: #c8e8f0;
+        color: #000000;
+        border-color: #071626;
+        box-shadow: 0 4px 15px rgba(1, 17, 27, 0.4);
+        transform: translateX(-2px);
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 12px;
+        font-size: 15px;
+        line-height: 1.4;
+        text-align: left;
+        color: #000000;
+        font-weight: 300;
+        cursor: pointer;
+       
+    }
+    li:hover {
+         transform: scale(1.02);
+        background-color: none;
+    }
+   
+
+    .dot {
+        width: 10px;
+        height: 10px;
+        background: #2bb24c;
+        border-radius: 50%;
+        margin-top: 6px;
+    }
+
+    footer button:hover,
+    footer a:hover {
+        opacity: 0.7;
+    }
+
+    /* Responsive pour tablettes (max-width: 768px) */
+    @media (max-width: 768px) {
+        .sheet {
+            width: 60%;
+            padding: 18px;
+        }
+
+        .page-title {
+            font-size: 22px;
+        }
+
+        li {
+            font-size: 14px;
+        }
+    }
+
+    /* Responsive pour smartphones (max-width: 480px) */
+    @media (max-width: 480px) {
+        .sheet {
+            width: 80%;
+            padding: 16px;
+        }
+
+        .page-title {
+            font-size: 20px;
+        }
+
+        li {
+            font-size: 13px;
+            gap: 8px;
+        }
+
+        .badge {
+            font-size: 16px;
+            padding: 8px;
+        }
+    }
+
+    /* Responsive pour très petits écrans (max-width: 320px) */
+    @media (max-width: 320px) {
+        .sheet {
+            width: 90%;
+            padding: 14px;
+        }
+
+        .page-title {
+            font-size: 18px;
+        }
+
+        li {
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            font-size: 14px;
+            padding: 6px;
+            margin-bottom: 15px;
+        }
+
+        .btn-back {
+            font-size: 24px;
+            width: 35px;
+            height: 35px;
+        }
+    }
+</style>
+
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header>
+    <button class="btn-back" onclick="history.back()" aria-label="Retour">‹</button>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <h1 class="page-title">Le grimoire des Gestes Écoresponsables</h1>
+
+    <section class="sheet">
+      <div class="badge">Les Petits Gestes Qui Changent Tout !🌱</div>
+
+      <ul>
+        <li><span class="dot"></span><span>Éteindre la lumière en sortant d’une pièce.</span></li>
+        <li><span class="dot"></span><span>Utiliser une gourde au lieu de bouteilles en plastique.</span></li>
+        <li><span class="dot"></span><span>Privilégier les transports en commun.</span></li>
+        <li><span class="dot"></span><span>Recycler les papiers et emballages.</span></li>
+        <li><span class="dot"></span><span>Réduire le temps de la douche.</span></li>
+        <li><span class="dot"></span><span>Planter un arbre.</span></li>
+        <li><span class="dot"></span><span>Utiliser un sac réutilisable.</span></li>
+        <li><span class="dot"></span><span>Limiter le chauffage/climatisation inutile.</span></li>
+        <li><span class="dot"></span><span>Réparer au lieu de jeter.</span></li>
+        <li><span class="dot"></span><span>Réduire le gaspillage alimentaire.</span></li>
+        <li><span class="dot"></span><span>Composter les déchets organiques.</span></li>
+        <li><span class="dot"></span><span>Éviter les produits à usage unique.</span></li>
+        <li><span class="dot"></span><span>Éteindre les appareils en veille.</span></li>
+        <li><span class="dot"></span><span>Partager ou donner les objets inutilisés.</span></li>
+      </ul>
+    </section>
+  </main>
+
+
+
+  <script>
+    // Fonction pour simuler un retour en arrière
+    document.querySelector('.btn-back').addEventListener('click', function() {
+       history.back();
+    });
+
+  </script>
+
+  
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Meilleur Scores</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <button onclick="window.location.href='/menu'">&lt;</button>
+  <h1>Meilleur Scores</h1>
+
+  <div id="scores">
+    <p>Section 1 : <span id="score1">Chargement...</span></p>
+    <p>Section 2 : <span id="score2">Chargement...</span></p>
+    <p>Section 3 : <span id="score3">Chargement...</span></p>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/score.js') }}"></script>
+</body>
+</html>
